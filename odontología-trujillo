@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Médico Odontológico Trujillo | Citas y Especialidades</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --secondary: #f0f9ff;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --text: #1e293b;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      color: var(--text);
+      line-height: 1.6;
+      background-color: var(--white);
+    }
+
+    /* Barra superior */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .btn-nav {
+      background: var(--whatsapp);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Hero / Portada */
+    .hero {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      padding: 3.5rem 5%;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #bae6fd;
+      color: var(--primary-dark);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      color: #0f172a;
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background: var(--whatsapp);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+      transition: background 0.2s;
+    }
+
+    .btn-cta:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    /* Secciones generales */
+    section {
+      padding: 3.5rem 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.65rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Tarjetas de Servicios */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: var(--white);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* Beneficios */
+    .features {
+      background: var(--secondary);
+      border-radius: 16px;
+      padding: 2.5rem 5%;
+      margin: 1rem 5%;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .feature-item h4 {
+      color: #0f172a;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-item p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Preguntas Frecuentes */
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1.2rem 0;
+    }
+
+    .faq-item h4 {
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Ubicación y Horarios */
+    .info-box {
+      background: #0f172a;
+      color: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .info-box h3 {
+      margin-bottom: 0.8rem;
+      color: #38bdf8;
+    }
+
+    .info-box p {
+      color: #cbd5e1;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Botón flotante */
+    .float-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--whatsapp);
+      color: var(--white);
+      padding: 0.85rem 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      Centro Médico Odontológico Trujillo
+      <span>Atención Odontológica Integral</span>
+    </div>
+    <a href="https://wa.me" class="btn-nav" target="_blank">Agendar Cita</a>
+  </header>
+
+  <div class="hero">
+    <div class="badge">Atención previa cita y emergencias</div>
+    <h1>Tu salud bucal en manos de especialistas</h1>
+    <p>Cuidamos tu sonrisa con tecnología moderna, diagnósticos claros y atención personalizada para toda la familia.</p>
+    <a href="https://wa.me" class="btn-cta" target="_blank">
+      Agendar consulta por WhatsApp
+    </a>
+  </div>
+
+  <section id="servicios">
+    <div class="section-title">
+      <h2>Nuestros Tratamientos</h2>
+      <p>Soluciones odontológicas adaptadas a lo que necesitas</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Odontología General</h3>
+        <p>Evaluación completa, limpiezas ultrasónicas, resinas estéticas y prevención para mantener tus dientes sanos.</p>
+        <a href="https://wa.me" target="_blank">Consultar tratamiento →</a>
+      </div>
+
+      <div class="card">
+        <h3>Ortodoncia</h3>
+        <p>Alineación dental con brackets convencionales y estéticos para mejorar tu mordida y la estética de tu sonrisa.</p>
+        <a href="https://wa.me" target="_blank">Consultar tratamiento →</a>
+      </div>
+
+      <div class="card">
+        <h3>Endodoncia y Cirugía</h3>
+        <p>Tratamientos de conducto sin dolor y extracciones seguras realizadas por profesionales capacitados.</p>
+        <a href="https://wa.me" target="_blank">Consultar tratamiento →</a>
+      </div>
+
+      <div class="card">
+        <h3>Estética y Blanqueamiento</h3>
+        <p>Diseño de sonrisa, carillas y blanqueamiento clínico para devolverle el brillo natural a tus dientes.</p>
+        <a href="https://wa.me" target="_blank">Consultar tratamiento →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="features">
+    <div class="feature-list">
+      <div class="feature-item">
+        <h4>Diagnóstico Claro</h4>
+        <p>Te explicamos paso a paso tu tratamiento y presupuesto antes de empezar.</p>
+      </div>
+      <div class="feature-item">
+        <h4>Atención Sin Esperas</h4>
+        <p>Agendamos tu hora exacta por WhatsApp para respetar tu tiempo.</p>
+      </div>
+      <div class="feature-item">
+        <h4>Emergencias Dentales</h4>
+        <p>Atención prioritaria en caso de dolor agudo o fracturas dentales.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="preguntas">
+    <div class="section-title">
+      <h2>Preguntas Frecuentes</h2>
+      <p>Respuestas rápidas antes de tu visita</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>¿Necesito pedir cita previa?</h4>
+      <p>Sí, trabajamos con citas programadas para atenderte puntual y sin demoras. Si tienes una emergencia con dolor, escríbenos directo para darte prioridad.</p>
+    </div>
+    <div class="faq-item">
+      <h4>¿Cómo sé qué tratamiento necesito?</h4>
+      <p>En tu primera consulta realizamos una evaluación completa y te entregamos un plan de tratamiento detallado con sus costos.</p>
+    </div>
+    <div class="faq-item">
+      <h4>¿Qué métodos de pago aceptan?</h4>
+      <p>Aceptamos transferencias, Pago Móvil, efectivo y divisas. Consulta facilidades para tratamientos largos como ortodoncia.</p>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="info-box">
+      <div>
+        <h3>Horarios y Ubicación</h3>
+        <p><strong>Lunes a Viernes:</strong> 8:00 AM – 5:00 PM</p>
+        <p><strong>Sábados:</strong> Previa cita</p>
+        <p><strong>Dirección:</strong> [Coloca aquí la dirección exacta que viste en Google Maps]</p>
+      </div>
+      <div>
+        <h3>¿Listo para tu consulta?</h3>
+        <p>Escríbenos directamente y nuestro equipo te confirmará disponibilidad hoy mismo.</p>
+        <br />
